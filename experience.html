@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Experience — Sonu Ahmad Shaik</title>
+    <meta name="description" content="Work experience and education of Sonu Ahmad Shaik, Application Developer." />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/nav.css" />
+    <style>
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(180deg, var(--accent-1), var(--accent-2), transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 0 0 3rem 2.5rem;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -0.5rem;
+            top: 0.35rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--bg-primary);
+            border: 2px solid var(--accent-1);
+            box-shadow: 0 0 16px rgba(108, 99, 255, 0.5);
+            z-index: 1;
+        }
+
+        .timeline-dot::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border-radius: 50%;
+            background: var(--accent-1);
+        }
+
+        .timeline-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--accent-2);
+            background: rgba(0, 212, 255, 0.08);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 99px;
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-company {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .timeline-company-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--accent-4);
+            display: inline-block;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-location {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-card {
+            padding: 1.75rem;
+            border-radius: var(--radius-lg);
+        }
+
+        .timeline-bullets {
+            list-style: none;
+        }
+
+        .timeline-bullets li {
+            position: relative;
+            padding-left: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 0.6rem;
+        }
+
+        .timeline-bullets li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent-1);
+        }
+
+        /* Education card */
+        .edu-card {
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .edu-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .edu-degree {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+
+        .edu-school {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .edu-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .edu-score {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--accent-4);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-card {
+                padding: 1.25rem;
+            }
+
+            .edu-card {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                padding: 1.5rem;
+            }
+
+            .edu-icon {
+                width: 48px;
+                height: 48px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+    <canvas id="particles-canvas"></canvas>
+    <!-- WATERMARK -->
+    <div class="wm-wrap" aria-hidden="true">
+        <div class="wm-line"><span class="wm-letter">A</span><span class="wm-letter">P</span><span
+                class="wm-letter">P</span></div>
+        <div class="wm-line"><span class="wm-letter">D</span><span class="wm-letter">E</span><span
+                class="wm-letter">V</span><span class="wm-letter">E</span><span class="wm-letter">L</span><span
+                class="wm-letter">O</span><span class="wm-letter">P</span><span class="wm-letter">E</span><span
+                class="wm-letter">R</span></div>
+    </div>
+    <div class="orb orb-violet" style="width:450px;height:450px;top:-100px;left:-150px;opacity:0.3;"></div>
+    <div class="orb orb-pink" style="width:350px;height:350px;bottom:20%;right:-100px;opacity:0.2;"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-inner">
+                <a href="index.html" class="nav-logo">
+                    <div class="nav-logo-icon">SA</div>
+                    <span>Sonu<span class="text-gradient"> Ahmad</span></span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="experience.html" class="nav-link">Experience</a></li>
+                    <li><a href="projects.html" class="nav-link">Projects</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="nav-cta">
+                    <a href="subscribe.html" class="btn btn-outline btn-sm">Subscribe</a>
+                    <a href="contact.html" class="btn btn-primary btn-sm">Hire Me</a>
+                </div>
+                <button class="nav-menu-btn" id="nav-menu-btn"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="about.html" class="mobile-nav-link">About</a>
+        <a href="experience.html" class="mobile-nav-link">Experience</a>
+        <a href="projects.html" class="mobile-nav-link">Projects</a>
+        <a href="contact.html" class="mobile-nav-link">Contact</a>
+        <a href="subscribe.html" class="mobile-nav-link">Subscribe</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+        <div class="container">
+            <div class="page-hero-badge">Career Journey</div>
+            <h1 class="display-xl">
+                Experience &amp; <span class="text-gradient">Education</span>
+            </h1>
+        </div>
+    </div>
+
+    <!-- WORK EXPERIENCE -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Work History</div>
+                <h2 class="display-lg">Professional <span class="text-gradient">Experience</span></h2>
+            </div>
+
+            <div class="timeline">
+                <!-- Job 1 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">📅 August 2024 – Present</div>
+                    <div class="glass-card timeline-card">
+                        <div class="timeline-company">
+                            <span class="timeline-company-dot"></span>
+                            Digital 360 Ad Agency Pvt Ltd
+                        </div>
+                        <h3 class="timeline-title">Application Developer</h3>
+                        <div class="timeline-location">📍 Hyderabad, India &nbsp;·&nbsp; Current Role</div>
+                        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.25rem;">
+                            <span class="tag tag-violet">Flutter</span>
+                            <span class="tag tag-pink">Firebase</span>
+                            <span class="tag tag-cyan">Agile</span>
+                            <span class="tag tag-green">Cross-platform</span>
+                        </div>
+                        <ul class="timeline-bullets">
+                            <li>Developed and maintained scalable applications using Flutter and Firebase, ensuring
+                                cross-platform compatibility and optimized performance across Android and iOS.</li>
+                            <li>Collaborated in Agile sprints with cross-functional teams to design and implement
+                                features, following coding standards and best practices.</li>
+                            <li>Optimized data handling and queries, improving application efficiency and significantly
+                                reducing app latency for a better user experience.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Job 2 -->
+                <div class="timeline-item reveal reveal-delay-2">
+                    <div class="timeline-dot"
+                        style="border-color:var(--accent-3);box-shadow:0 0 16px rgba(255,101,132,0.4);">
+                        <span style="display:none;"></span>
+                    </div>
+                    <div class="timeline-date"
+                        style="color:var(--accent-3);background:rgba(255,101,132,0.08);border-color:rgba(255,101,132,0.2);">
+                        📅 May 2024 – August 2024</div>
+                    <div class="glass-card timeline-card">
+                        <div class="timeline-company">
+                            <span class="timeline-company-dot" style="background:var(--accent-3);"></span>
+                            Amazon India
+                        </div>
+                        <h3 class="timeline-title">Customer Service Representative</h3>
+                        <div class="timeline-location">📍 Hyderabad, India &nbsp;·&nbsp; 4 months</div>
+                        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.25rem;">
+                            <span class="tag tag-pink">Customer Relations</span>
+                            <span class="tag tag-cyan">Problem Solving</span>
+                            <span class="tag tag-violet">Fast-paced Env</span>
+                        </div>
+                        <ul class="timeline-bullets">
+                            <li>Delivered customer-focused solutions by resolving product and service issues
+                                efficiently, ensuring high levels of customer satisfaction.</li>
+                            <li>Operated in a fast-paced, high-volume environment while maintaining professionalism and
+                                effective communication across all interactions.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section" style="padding-top:0;">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">Academic Background</div>
+                <h2 class="display-lg">Education <span class="text-gradient-green">Journey</span></h2>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:1.5rem;">
+                <!-- BTech -->
+                <div class="glass-card edu-card reveal">
+                    <div class="edu-icon" style="background:rgba(108,99,255,0.15);font-size:1.6rem;">🎓</div>
+                    <div>
+                        <div class="edu-degree">Bachelor of Technology — Computer Science Engineering</div>
+                        <div class="edu-school">Amity University Chhattisgarh, Raipur, India</div>
+                        <div class="edu-meta">
+                            <span>📅 Sep 2020 – Jul 2024</span>
+                            <span class="edu-score">⭐ CGPA: 7.51</span>
+                        </div>
+                        <div style="margin-top:0.75rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+                            <span class="tag tag-violet">Computer Science</span>
+                            <span class="tag tag-cyan">B.Tech</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Intermediate -->
+                <div class="glass-card edu-card reveal reveal-delay-1">
+                    <div class="edu-icon" style="background:rgba(0,212,255,0.08);font-size:1.6rem;">📐</div>
+                    <div>
+                        <div class="edu-degree">Intermediate Education (XII) — MPC</div>
+                        <div class="edu-school">Sri Chaitanya Junior College, Bapatla, India</div>
+                        <div class="edu-meta">
+                            <span>📅 Jun 2018 – Mar 2020</span>
+                            <span class="edu-score">⭐ 86.5%</span>
+                        </div>
+                        <div style="margin-top:0.75rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+                            <span class="tag tag-cyan">Mathematics</span>
+                            <span class="tag tag-green">Physics</span>
+                            <span class="tag tag-pink">Chemistry</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- School -->
+                <div class="glass-card edu-card reveal reveal-delay-2">
+                    <div class="edu-icon" style="background:rgba(67,233,123,0.08);font-size:1.6rem;">🏫</div>
+                    <div>
+                        <div class="edu-degree">Secondary Education (X)</div>
+                        <div class="edu-school">Gems High School, Bapatla, India</div>
+                        <div class="edu-meta">
+                            <span>📅 Completed April 2018</span>
+                            <span class="edu-score">⭐ CGPA: 9.8</span>
+                        </div>
+                        <div style="margin-top:0.75rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+                            <span class="tag tag-green">Secondary School</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <a href="index.html" class="nav-logo" style="display:inline-flex;margin-bottom:0.5rem;">
+                        <div class="nav-logo-icon">SA</div>
+                        <span>Sonu <span class="text-gradient">Ahmad</span></span>
+                    </a>
+                    <p>Application Developer building scalable, cross-platform digital experiences with Flutter,
+                        Firebase &amp; Python.</p>
+                </div>
+                <div>
+                    <div class="footer-links-heading">Pages</div>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="experience.html">Experience</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="subscribe.html">Subscribe</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-links-heading">Contact</div>
+                    <ul class="footer-links">
+                        <li><a href="mailto:shaiksonuahmad@gmail.com">shaiksonuahmad@gmail.com</a></li>
+                        <li><a href="tel:+919652275461">+91 9652275461</a></li>
+                        <li><a href="https://www.linkedin.com/in/sonu-ahmad-shaik" target="_blank">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 Sonu Ahmad Shaik. Crafted with ❤️</span>
+                <div class="footer-socials">
+                    <a href="https://www.linkedin.com/in/sonu-ahmad-shaik" target="_blank" class="social-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                            <rect x="2" y="9" width="4" height="12" />
+                            <circle cx="4" cy="4" r="2" />
+                        </svg>
+                    </a>
+                    <a href="mailto:shaiksonuahmad@gmail.com" class="social-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

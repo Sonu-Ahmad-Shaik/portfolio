@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — Sonu Ahmad Shaik</title>
+    <meta name="description"
+        content="About Sonu Ahmad Shaik — Application Developer, his profile, skills, and languages." />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/nav.css" />
+    <style>
+        /* About page specific */
+        .about-hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-avatar-wrap {
+            position: relative;
+        }
+
+        .about-avatar-box {
+            width: 100%;
+            aspect-ratio: 1;
+            max-width: 380px;
+            margin: 0 auto;
+            border-radius: var(--radius-xl);
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.2) 0%, rgba(0, 212, 255, 0.1) 100%);
+            border: 1px solid var(--border);
+            display: grid;
+            place-items: center;
+            font-size: 8rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-avatar-box::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--grad-main);
+            opacity: 0.08;
+        }
+
+        .about-avatar-initials-large {
+            font-family: 'Outfit', sans-serif;
+            font-size: 8rem;
+            font-weight: 900;
+            background: var(--grad-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.06em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-badge-floating {
+            position: absolute;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius-md);
+            padding: 0.75rem 1.25rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .about-badge-floating.top-right {
+            top: -1rem;
+            right: -1.5rem;
+            border-color: rgba(0, 212, 255, 0.3);
+            color: var(--accent-2);
+        }
+
+        .about-badge-floating.bottom-left {
+            bottom: 1rem;
+            left: -1.5rem;
+            border-color: rgba(67, 233, 123, 0.3);
+            color: var(--accent-4);
+        }
+
+        .about-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.25rem;
+            border-radius: var(--radius-md);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+
+        .about-info-item:hover {
+            border-color: var(--accent-1);
+            background: rgba(108, 99, 255, 0.06);
+        }
+
+        .about-info-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+
+        .about-info-icon.violet {
+            background: rgba(108, 99, 255, 0.15);
+        }
+
+        .about-info-icon.cyan {
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .about-info-icon.pink {
+            background: rgba(255, 101, 132, 0.1);
+        }
+
+        .about-info-icon.green {
+            background: rgba(67, 233, 123, 0.1);
+        }
+
+        .about-info-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.2rem;
+        }
+
+        .about-info-value {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        /* Skills Grid */
+        .skills-section {
+            padding: 5rem 0;
+        }
+
+        .skills-category-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+        }
+
+        .skill-bar-item {
+            margin-bottom: 1.25rem;
+        }
+
+        .skill-bar-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-bar-track {
+            height: 4px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            border-radius: 99px;
+            width: 0;
+            transition: width 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .skill-bar-item.visible .skill-bar-fill {
+            width: var(--pct);
+        }
+
+        /* Skill tags grid */
+        .skill-tags-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        /* Language bar */
+        .language-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .language-card {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-radius: var(--radius-lg);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .language-card:hover {
+            border-color: var(--accent-1);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-intense);
+        }
+
+        .language-flag {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .language-name {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .language-level {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Values */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .value-card {
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+        }
+
+        .value-card-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 1rem;
+        }
+
+        .value-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .value-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 900px) {
+            .about-hero-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .language-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .language-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+    <canvas id="particles-canvas"></canvas>
+    <!-- WATERMARK -->
+    <div class="wm-wrap" aria-hidden="true">
+        <div class="wm-line"><span class="wm-letter">A</span><span class="wm-letter">P</span><span
+                class="wm-letter">P</span></div>
+        <div class="wm-line"><span class="wm-letter">D</span><span class="wm-letter">E</span><span
+                class="wm-letter">V</span><span class="wm-letter">E</span><span class="wm-letter">L</span><span
+                class="wm-letter">O</span><span class="wm-letter">P</span><span class="wm-letter">E</span><span
+                class="wm-letter">R</span></div>
+    </div>
+    <div class="orb orb-violet" style="width:500px;height:500px;top:-100px;right:-150px;opacity:0.3;"></div>
+    <div class="orb orb-cyan" style="width:350px;height:350px;bottom:30%;left:-100px;opacity:0.2;"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-inner">
+                <a href="index.html" class="nav-logo">
+                    <div class="nav-logo-icon">SA</div>
+                    <span>Sonu<span class="text-gradient"> Ahmad</span></span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="experience.html" class="nav-link">Experience</a></li>
+                    <li><a href="projects.html" class="nav-link">Projects</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="nav-cta">
+                    <a href="subscribe.html" class="btn btn-outline btn-sm">Subscribe</a>
+                    <a href="contact.html" class="btn btn-primary btn-sm">Hire Me</a>
+                </div>
+                <button class="nav-menu-btn" id="nav-menu-btn"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="about.html" class="mobile-nav-link">About</a>
+        <a href="experience.html" class="mobile-nav-link">Experience</a>
+        <a href="projects.html" class="mobile-nav-link">Projects</a>
+        <a href="contact.html" class="mobile-nav-link">Contact</a>
+        <a href="subscribe.html" class="mobile-nav-link">Subscribe</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+        <div class="container">
+            <div class="page-hero-badge">About Me</div>
+            <h1 class="display-xl">
+                Who am <span class="text-gradient">I?</span>
+            </h1>
+        </div>
+    </div>
+
+    <!-- ABOUT MAIN -->
+    <section class="section">
+        <div class="container">
+            <div class="about-hero-grid">
+                <!-- Avatar -->
+                <div class="about-avatar-wrap reveal reveal-left">
+                    <div class="about-avatar-box"
+                        style="background:linear-gradient(135deg,rgba(108,99,255,0.08),rgba(0,212,255,0.05));overflow:hidden;border-radius:24px;border:1px solid var(--glass-border);box-shadow:0 30px 80px rgba(108,99,255,0.25);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;">
+                        <img src="images/Sonu_Ahmad_Shaik.jpeg" alt="Sonu Ahmad Shaik — Application Developer"
+                            style="width:100%;height:100%;object-fit:contain;object-position:center center;display:block;transition:transform 0.5s cubic-bezier(0.4,0,0.2,1);"
+                            loading="eager" onmouseover="this.style.transform='scale(1.03)'"
+                            onmouseout="this.style.transform='scale(1)'" />
+                    </div>
+                    <div class="about-badge-floating top-right">📍 Hyderabad, India</div>
+                    <div class="about-badge-floating bottom-left">⚡ Open to Work</div>
+                </div>
+
+                <!-- Info -->
+                <div class="reveal reveal-right">
+                    <div class="section-tag" style="margin-bottom:1.5rem;">Profile</div>
+                    <h2 class="display-md" style="margin-bottom:1.25rem;">
+                        Dynamic Software<br>
+                        <span class="text-gradient">Engineer &amp; Developer</span>
+                    </h2>
+                    <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:2rem;">
+                        I'm a passionate Application Developer with a strong foundation in Data Structures, Algorithms,
+                        and Object-Oriented Programming. I specialize in building scalable cross-platform applications
+                        with Flutter &amp; Firebase, and enjoy solving complex engineering challenges through clean,
+                        efficient code and thoughtful system design.
+                    </p>
+
+                    <div>
+                        <div class="about-info-item">
+                            <div class="about-info-icon violet">📧</div>
+                            <div>
+                                <div class="about-info-label">Email</div>
+                                <a href="mailto:shaiksonuahmad@gmail.com" class="about-info-value"
+                                    style="color:var(--accent-2);">shaiksonuahmad@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="about-info-item">
+                            <div class="about-info-icon cyan">📱</div>
+                            <div>
+                                <div class="about-info-label">Phone</div>
+                                <a href="tel:+919652275461" class="about-info-value">+91 9652275461</a>
+                            </div>
+                        </div>
+                        <div class="about-info-item">
+                            <div class="about-info-icon green">🔗</div>
+                            <div>
+                                <div class="about-info-label">LinkedIn</div>
+                                <a href="https://www.linkedin.com/in/sonu-ahmad-shaik" target="_blank"
+                                    class="about-info-value"
+                                    style="color:var(--accent-2);">linkedin.com/in/sonu-ahmad-shaik</a>
+                            </div>
+                        </div>
+                        <div class="about-info-item">
+                            <div class="about-info-icon pink">📍</div>
+                            <div>
+                                <div class="about-info-label">Location</div>
+                                <div class="about-info-value">Bapatla, Andhra Pradesh, India</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;">
+                        <a href="contact.html" class="btn btn-primary">Get in Touch</a>
+                        <a href="experience.html" class="btn btn-outline">My Experience →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="section" style="padding-top:0;">
+        <div class="container">
+            <div class="section-header reveal" style="margin-bottom:3rem;">
+                <div class="section-tag">Expertise</div>
+                <h2 class="display-lg">Skills &amp; <span class="text-gradient">Capabilities</span></h2>
+            </div>
+
+            <div class="grid-2" style="gap:3rem;align-items:start;">
+                <!-- Skill Bars -->
+                <div class="reveal">
+                    <div class="skills-category-label">Core Proficiencies</div>
+                    <div class="skill-bar-item" style="--pct:90%">
+                        <div class="skill-bar-top"><span>Flutter</span><span style="color:var(--accent-2);">90%</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" style="background:var(--grad-main);"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar-item" style="--pct:85%">
+                        <div class="skill-bar-top"><span>Python</span><span style="color:var(--accent-2);">85%</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" style="background:var(--grad-main);"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar-item" style="--pct:88%">
+                        <div class="skill-bar-top"><span>Firebase</span><span style="color:var(--accent-2);">88%</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" style="background:var(--grad-main);"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar-item" style="--pct:80%">
+                        <div class="skill-bar-top"><span>Java</span><span style="color:var(--accent-2);">80%</span>
+                        </div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" style="background:var(--grad-main);"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar-item" style="--pct:78%">
+                        <div class="skill-bar-top"><span>SQL / Database Management</span><span
+                                style="color:var(--accent-2);">78%</span></div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" style="background:var(--grad-main);"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar-item" style="--pct:82%">
+                        <div class="skill-bar-top"><span>DSA &amp; Problem Solving</span><span
+                                style="color:var(--accent-2);">82%</span></div>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" style="background:var(--grad-main);"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill Tags -->
+                <div class="reveal reveal-delay-2">
+                    <div class="skills-category-label" style="margin-bottom:1.25rem;">All Skills</div>
+                    <div class="skill-tags-grid">
+                        <span class="tag tag-violet">Flutter</span>
+                        <span class="tag tag-cyan">Firebase</span>
+                        <span class="tag tag-pink">Python</span>
+                        <span class="tag tag-green">Java</span>
+                        <span class="tag tag-violet">OOP</span>
+                        <span class="tag tag-cyan">DSA</span>
+                        <span class="tag tag-pink">SQL</span>
+                        <span class="tag tag-green">Agile/SDLC</span>
+                        <span class="tag tag-violet">System Design</span>
+                        <span class="tag tag-cyan">Machine Learning</span>
+                        <span class="tag tag-pink">Cross-platform Dev</span>
+                        <span class="tag tag-green">State Management</span>
+                        <span class="tag tag-violet">Provider Pattern</span>
+                        <span class="tag tag-cyan">Mobile Apps</span>
+                        <span class="tag tag-pink">Data Pipelines</span>
+                        <span class="tag tag-green">Project Management</span>
+                        <span class="tag tag-violet">Distributed Systems</span>
+                        <span class="tag tag-cyan">Problem Solving</span>
+                        <span class="tag tag-pink">Excel</span>
+                        <span class="tag tag-green">Multitasking</span>
+                        <span class="tag tag-violet">Professionalism</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALUES -->
+    <section class="section" style="padding-top:0;">
+        <div class="container">
+            <div class="section-header reveal" style="margin-bottom:3rem;">
+                <div class="section-tag">What Drives Me</div>
+                <h2 class="display-lg">Core <span class="text-gradient-warm">Values</span></h2>
+            </div>
+            <div class="values-grid">
+                <div class="glass-card value-card reveal">
+                    <div class="value-card-icon" style="background:rgba(108,99,255,0.12);">🚀</div>
+                    <h4>Innovation First</h4>
+                    <p>Always exploring new technologies and creative approaches to build better, faster, smarter
+                        products.</p>
+                </div>
+                <div class="glass-card value-card reveal reveal-delay-1">
+                    <div class="value-card-icon" style="background:rgba(0,212,255,0.08);">🎯</div>
+                    <h4>User-Centric Design</h4>
+                    <p>Building with the end user in mind — performance, usability, and satisfaction drive every
+                        decision.</p>
+                </div>
+                <div class="glass-card value-card reveal reveal-delay-2">
+                    <div class="value-card-icon" style="background:rgba(67,233,123,0.08);">🤝</div>
+                    <h4>Team Collaboration</h4>
+                    <p>Strong communicator and Agile practitioner who thrives in cross-functional, deadline-driven
+                        environments.</p>
+                </div>
+                <div class="glass-card value-card reveal reveal-delay-3">
+                    <div class="value-card-icon" style="background:rgba(255,101,132,0.08);">⚡</div>
+                    <h4>Efficiency &amp; Scale</h4>
+                    <p>Writing clean, optimized code that scales. Reducing latency and improving UX every single sprint.
+                    </p>
+                </div>
+                <div class="glass-card value-card reveal reveal-delay-4">
+                    <div class="value-card-icon" style="background:rgba(108,99,255,0.12);">📚</div>
+                    <h4>Continuous Learning</h4>
+                    <p>Deeply committed to growing technically and professionally — every challenge is an opportunity to
+                        improve.</p>
+                </div>
+                <div class="glass-card value-card reveal reveal-delay-5">
+                    <div class="value-card-icon" style="background:rgba(0,212,255,0.08);">🌐</div>
+                    <h4>Global Mindset</h4>
+                    <p>Multilingual communicator across Telugu, English, Hindi &amp; Urdu — thriving in diverse teams
+                        worldwide.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LANGUAGES -->
+    <section class="section" style="padding-top:0;">
+        <div class="container">
+            <div class="section-header reveal" style="margin-bottom:3rem;">
+                <div class="section-tag">Communication</div>
+                <h2 class="display-lg">Languages <span class="text-gradient-green">I Speak</span></h2>
+            </div>
+            <div class="language-cards">
+                <div class="language-card reveal">
+                    <div class="language-flag">🇬🇧</div>
+                    <div class="language-name">English</div>
+                    <div class="language-level">Fluent</div>
+                </div>
+                <div class="language-card reveal reveal-delay-1">
+                    <div class="language-flag">🇮🇳</div>
+                    <div class="language-name">Hindi</div>
+                    <div class="language-level">Fluent</div>
+                </div>
+                <div class="language-card reveal reveal-delay-2">
+                    <div class="language-flag">🙏</div>
+                    <div class="language-name">Telugu</div>
+                    <div class="language-level">Native</div>
+                </div>
+                <div class="language-card reveal reveal-delay-3">
+                    <div class="language-flag">☪️</div>
+                    <div class="language-name">Urdu</div>
+                    <div class="language-level">Conversational</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <a href="index.html" class="nav-logo" style="display:inline-flex;margin-bottom:0.5rem;">
+                        <div class="nav-logo-icon">SA</div>
+                        <span>Sonu <span class="text-gradient">Ahmad</span></span>
+                    </a>
+                    <p>Application Developer building scalable, cross-platform digital experiences with Flutter,
+                        Firebase &amp; Python.</p>
+                </div>
+                <div>
+                    <div class="footer-links-heading">Pages</div>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="experience.html">Experience</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="subscribe.html">Subscribe</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-links-heading">Contact</div>
+                    <ul class="footer-links">
+                        <li><a href="mailto:shaiksonuahmad@gmail.com">shaiksonuahmad@gmail.com</a></li>
+                        <li><a href="tel:+919652275461">+91 9652275461</a></li>
+                        <li><a href="https://www.linkedin.com/in/sonu-ahmad-shaik" target="_blank">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 Sonu Ahmad Shaik. Crafted with ❤️</span>
+                <div class="footer-socials">
+                    <a href="https://www.linkedin.com/in/sonu-ahmad-shaik" target="_blank" class="social-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                            <rect x="2" y="9" width="4" height="12" />
+                            <circle cx="4" cy="4" r="2" />
+                        </svg>
+                    </a>
+                    <a href="mailto:shaiksonuahmad@gmail.com" class="social-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        // Animate skill bars on scroll
+        const skillItems = document.querySelectorAll('.skill-bar-item');
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    skillObserver.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.3 });
+        skillItems.forEach(item => skillObserver.observe(item));
+    </script>
+</body>
+
+</html>

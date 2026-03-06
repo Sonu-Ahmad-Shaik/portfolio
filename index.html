@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sonu Ahmad Shaik — Application Developer</title>
+  <meta name="description"
+    content="Portfolio of Sonu Ahmad Shaik, Application Developer specializing in Flutter, Firebase, Python & scalable systems." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/nav.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <style>
+    /* kept for any index-only overrides */
+  </style>
+</head>
+
+<body>
+
+  <!-- Custom Cursor -->
+  <div id="cursor"></div>
+  <div id="cursor-follower"></div>
+
+  <!-- Particles -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- WATERMARK -->
+  <div class="wm-wrap" aria-hidden="true">
+    <div class="wm-line"><span class="wm-letter">A</span><span class="wm-letter">P</span><span
+        class="wm-letter">P</span></div>
+    <div class="wm-line"><span class="wm-letter">D</span><span class="wm-letter">E</span><span
+        class="wm-letter">V</span><span class="wm-letter">E</span><span class="wm-letter">L</span><span
+        class="wm-letter">O</span><span class="wm-letter">P</span><span class="wm-letter">E</span><span
+        class="wm-letter">R</span></div>
+  </div>
+
+  <!-- Decorative Orbs -->
+  <div class="orb orb-violet" style="width:600px;height:600px;top:-200px;left:-200px;opacity:0.4;"></div>
+  <div class="orb orb-cyan" style="width:400px;height:400px;top:30%;right:-150px;opacity:0.25;"></div>
+  <div class="orb orb-pink" style="width:350px;height:350px;bottom:10%;left:30%;opacity:0.2;"></div>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+          <div class="nav-logo-icon">SA</div>
+          <span>Sonu<span class="text-gradient"> Ahmad</span></span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="experience.html" class="nav-link">Experience</a></li>
+          <li><a href="projects.html" class="nav-link">Projects</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-cta">
+          <a href="subscribe.html" class="btn btn-outline btn-sm">Subscribe</a>
+          <a href="contact.html" class="btn btn-primary btn-sm">Hire Me</a>
+        </div>
+        <button class="nav-menu-btn" id="nav-menu-btn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="index.html" class="mobile-nav-link">Home</a>
+    <a href="about.html" class="mobile-nav-link">About</a>
+    <a href="experience.html" class="mobile-nav-link">Experience</a>
+    <a href="projects.html" class="mobile-nav-link">Projects</a>
+    <a href="contact.html" class="mobile-nav-link">Contact</a>
+    <a href="subscribe.html" class="mobile-nav-link">Subscribe</a>
+  </div>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" style="position:relative;">
+
+    <!-- ===== BIG ANIMATED APP DEVELOPER TEXT REMOVED (NOW GLOBAL) ===== -->
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <div class="hero-badge">
+            <span class="status-dot">Available for work</span>
+          </div>
+        </div>
+
+        <h1 class="display-xl hero-title">
+          <span class="line-1">Building Digital</span>
+          <span class="line-2 text-gradient">Experiences</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          I'm <strong>Sonu Ahmad Shaik</strong> — Application Developer crafting scalable
+          cross-platform apps with Flutter, Firebase &amp; Python. Turning complex problems
+          into elegant, high-performance solutions.
+        </p>
+
+        <div class="hero-cta">
+          <a href="projects.html" class="btn btn-primary btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+            View Projects
+          </a>
+          <a href="contact.html" class="btn btn-outline btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            Get in Touch
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Visual -->
+      <div class="hero-visual">
+        <div class="hero-avatar-frame">
+          <div class="hero-avatar-ring"></div>
+          <div class="hero-avatar-ring-2"></div>
+          <div class="hero-avatar-img">
+            <span class="hero-avatar-initials" style="-webkit-text-fill-color:rgba(255,255,255,0.9);">SA</span>
+          </div>
+          <div class="hero-float-cards">
+            <div class="hero-float-card">
+              <span class="hero-float-card-icon">⚡</span>Flutter &amp; Firebase
+            </div>
+            <div class="hero-float-card">
+              <span class="hero-float-card-icon">🤖</span>AI / ML Projects
+            </div>
+            <div class="hero-float-card">
+              <span class="hero-float-card-icon">🏗️</span>System Design
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ==================== STATS STRIP ==================== -->
+  <div class="stats-strip">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-number" data-count="2" data-suffix="+">0+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-1">
+          <div class="stat-number" data-count="5" data-suffix="+">0+</div>
+          <div class="stat-label">Projects Built</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+          <div class="stat-number" data-count="12" data-suffix="+">0+</div>
+          <div class="stat-label">Technologies</div>
+        </div>
+        <div class="stat-item reveal reveal-delay-3">
+          <div class="stat-number" data-count="7.51" data-suffix=" GPA">0</div>
+          <div class="stat-label">B.Tech CGPA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SKILLS MARQUEE ==================== -->
+  <div class="skills-marquee-container">
+    <div class="skills-marquee">
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#6c63ff;"></span>Flutter</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#ff6584;"></span>Python</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#00d4ff;"></span>Firebase</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#43e97b;"></span>Java</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#f7c59f;"></span>SQL</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#6c63ff;"></span>DSA</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#00d4ff;"></span>System Design</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#43e97b;"></span>OOP</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#ff6584;"></span>Agile / SDLC</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#6c63ff;"></span>Machine Learning</div>
+      <!-- Duplicated for seamless loop -->
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#6c63ff;"></span>Flutter</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#ff6584;"></span>Python</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#00d4ff;"></span>Firebase</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#43e97b;"></span>Java</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#f7c59f;"></span>SQL</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#6c63ff;"></span>DSA</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#00d4ff;"></span>System Design</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#43e97b;"></span>OOP</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#ff6584;"></span>Agile / SDLC</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#6c63ff;"></span>Machine Learning</div>
+    </div>
+    <div class="skills-marquee skills-marquee-2">
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#00d4ff;"></span>Cross-platform Dev</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#6c63ff;"></span>Mobile Apps</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#43e97b;"></span>State Management</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#ff6584;"></span>REST APIs</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#f7c59f;"></span>Problem Solving</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#6c63ff;"></span>Provider Pattern</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#00d4ff;"></span>Data Pipelines</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#ff6584;"></span>Project Mgmt</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#43e97b;"></span>Distributed Systems
+      </div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#6c63ff;"></span>Git</div>
+      <!-- duplicated -->
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#00d4ff;"></span>Cross-platform Dev</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#6c63ff;"></span>Mobile Apps</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#43e97b;"></span>State Management</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#ff6584;"></span>REST APIs</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#f7c59f;"></span>Problem Solving</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#6c63ff;"></span>Provider Pattern</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#00d4ff;"></span>Data Pipelines</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#ff6584;"></span>Project Mgmt</div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#43e97b;"></span>Distributed Systems
+      </div>
+      <div class="skill-pill"><span class="skill-pill-dot" style="background:#6c63ff;"></span>Git</div>
+    </div>
+  </div>
+
+  <!-- ==================== FEATURED PROJECTS ==================== -->
+  <section class="section projects-preview">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Selected Work</div>
+        <h2 class="display-lg">Featured <span class="text-gradient">Projects</span></h2>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;" class="featured-projects-grid">
+        <!-- Booklore -->
+        <div class="glass-card project-card-large reveal" data-tilt>
+          <div class="project-card-large-num">01</div>
+          <div class="project-card-large-tags">
+            <span class="tag tag-violet">Flutter</span>
+            <span class="tag tag-green">Education</span>
+          </div>
+          <h3>Booklore</h3>
+          <p>Read, publish &amp; explore books effortlessly. A digital reading platform connecting readers and
+            independent authors.</p>
+          <div class="project-card-large-footer">
+            <div style="display:flex;gap:0.5rem;align-items:center;">
+              <div style="width:8px;height:8px;border-radius:50%;background:#43e97b;box-shadow:0 0 8px #43e97b;">
+              </div>
+              <span style="font-size:0.78rem;color:var(--text-muted);">Live on Play Store</span>
+            </div>
+            <a href="https://play.google.com/store/apps/details?id=com.BookLore.digitali360&hl=en_IN" target="_blank"
+              rel="noopener" class="btn btn-outline btn-sm">▶ Play Store</a>
+          </div>
+        </div>
+
+        <!-- RapidMedik User -->
+        <div class="glass-card project-card-large reveal reveal-delay-1" data-tilt>
+          <div class="project-card-large-num">02</div>
+          <div class="project-card-large-tags">
+            <span class="tag tag-violet">Flutter</span>
+            <span class="tag tag-pink">Healthcare</span>
+          </div>
+          <h3>RapidMedik — User App</h3>
+          <p>Book doctors, lab tests &amp; order medicines online. Complete healthcare app for patients across India.
+          </p>
+          <div class="project-card-large-footer">
+            <div style="display:flex;gap:0.5rem;align-items:center;">
+              <div style="width:8px;height:8px;border-radius:50%;background:#43e97b;box-shadow:0 0 8px #43e97b;">
+              </div>
+              <span style="font-size:0.78rem;color:var(--text-muted);">Live on Play Store</span>
+            </div>
+            <a href="https://play.google.com/store/apps/details?id=com.rapidmedik.customerapp1&hl=en_IN" target="_blank"
+              rel="noopener" class="btn btn-outline btn-sm">▶ Play Store</a>
+          </div>
+        </div>
+
+        <!-- RapidMedik Partner -->
+        <div class="glass-card project-card-large reveal reveal-delay-2" data-tilt>
+          <div class="project-card-large-num">03</div>
+          <div class="project-card-large-tags">
+            <span class="tag tag-cyan">Flutter</span>
+            <span class="tag tag-pink">Healthcare</span>
+          </div>
+          <h3>RapidMedik — Partner</h3>
+          <p>Manage medical practice, appointments &amp; earnings effortlessly. The doctor-side app for RapidMedik.
+          </p>
+          <div class="project-card-large-footer">
+            <div style="display:flex;gap:0.5rem;align-items:center;">
+              <div style="width:8px;height:8px;border-radius:50%;background:#43e97b;box-shadow:0 0 8px #43e97b;">
+              </div>
+              <span style="font-size:0.78rem;color:var(--text-muted);">Live on Play Store</span>
+            </div>
+            <a href="https://play.google.com/store/apps/details?id=com.digitali360.rapidmedikdoctor&hl=en_IN"
+              target="_blank" rel="noopener" class="btn btn-outline btn-sm">▶ Play Store</a>
+          </div>
+        </div>
+      </div>
+      <style>
+        @media (max-width: 900px) {
+          .featured-projects-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+          }
+        }
+
+        @media (max-width: 600px) {
+          .featured-projects-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      </style>
+
+      <div style="text-align:center;margin-top:3rem;" class="reveal">
+        <a href="projects.html" class="btn btn-primary btn-lg">
+          Explore All Projects
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA SECTION ==================== -->
+  <section class="home-cta">
+    <div class="orb orb-violet"
+      style="width:500px;height:500px;bottom:-200px;left:50%;transform:translateX(-50%);opacity:0.3;"></div>
+    <div class="container">
+      <div class="home-cta-inner reveal">
+        <div class="section-tag" style="display:block;text-align:center;max-width:fit-content;margin:0 auto 1.5rem;">
+          Let's Connect</div>
+        <h2 class="display-lg" style="text-align:center;">
+          Ready to Build Something<br><span class="text-gradient-warm">Extraordinary?</span>
+        </h2>
+        <p>Whether you have a project in mind, a role to fill, or just want to say hi — I'm always open to meaningful
+          conversations.</p>
+        <div class="home-cta-btns">
+          <a href="contact.html" class="btn btn-primary btn-lg">Start a Conversation</a>
+          <a href="about.html" class="btn btn-outline btn-lg">Learn About Me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo" style="display:inline-flex;margin-bottom:0.5rem;">
+            <div class="nav-logo-icon">SA</div>
+            <span>Sonu <span class="text-gradient">Ahmad</span></span>
+          </a>
+          <p>Application Developer building scalable, cross-platform digital experiences with Flutter, Firebase &amp;
+            Python.</p>
+        </div>
+        <div>
+          <div class="footer-links-heading">Pages</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="subscribe.html">Subscribe</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-links-heading">Contact</div>
+          <ul class="footer-links">
+            <li><a href="mailto:shaiksonuahmad@gmail.com">shaiksonuahmad@gmail.com</a></li>
+            <li><a href="tel:+919652275461">+91 9652275461</a></li>
+            <li><a href="https://www.linkedin.com/in/sonu-ahmad-shaik" target="_blank">LinkedIn</a></li>
+            <li style="color:var(--text-muted);font-size:0.85rem;">Hyderabad, India</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Sonu Ahmad Shaik. Crafted with ❤️</span>
+        <div class="footer-socials">
+          <a href="https://www.linkedin.com/in/sonu-ahmad-shaik" target="_blank" class="social-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+              <rect x="2" y="9" width="4" height="12" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+          </a>
+          <a href="mailto:shaiksonuahmad@gmail.com" class="social-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+          </a>
+          <a href="tel:+919652275461" class="social-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

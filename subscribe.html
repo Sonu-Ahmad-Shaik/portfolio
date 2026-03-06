@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Subscribe — Sonu Ahmad Shaik</title>
+    <meta name="description"
+        content="Subscribe to Sonu Ahmad Shaik's newsletter — tech insights, project updates, and developer tips." />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/nav.css" />
+    <style>
+        .subscribe-hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subscribe-inner {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            width: 100%;
+        }
+
+        .subscribe-visual {
+            position: relative;
+        }
+
+        .sub-visual-box {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            backdrop-filter: blur(20px);
+        }
+
+        .sub-preview-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.9rem 1.25rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .sub-preview-bar:hover {
+            border-color: var(--accent-1);
+            color: var(--text-primary);
+        }
+
+        .sub-preview-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .sub-preview-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            margin-left: auto;
+        }
+
+        .sub-badge-row {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        /* Benefits */
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .benefit-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .benefit-text-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .benefit-text-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Form */
+        .subscribe-form-wrapper {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 3rem;
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subscribe-form-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--grad-main);
+        }
+
+        .sub-form-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+        }
+
+        .sub-form-sub {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .sub-interest-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.75rem;
+        }
+
+        .sub-interest-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .interest-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.6rem 0.9rem;
+            border-radius: var(--radius-sm);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            cursor: none;
+            transition: var(--transition);
+            font-size: 0.82rem;
+        }
+
+        .interest-checkbox:hover {
+            border-color: var(--accent-1);
+            background: rgba(108, 99, 255, 0.06);
+        }
+
+        .interest-checkbox input {
+            display: none;
+        }
+
+        .interest-checkbox.checked {
+            border-color: var(--accent-1);
+            background: rgba(108, 99, 255, 0.12);
+            color: var(--accent-2);
+        }
+
+        .interest-check-box {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            background: var(--glass);
+            border: 1.5px solid var(--glass-border);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            font-size: 0.65rem;
+            transition: var(--transition);
+        }
+
+        .interest-checkbox.checked .interest-check-box {
+            background: var(--accent-1);
+            border-color: var(--accent-1);
+            color: #fff;
+        }
+
+        .sub-privacy {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+            line-height: 1.5;
+        }
+
+        /* Stats row */
+        .sub-stats-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .sub-stat-chip {
+            flex: 1;
+            min-width: 120px;
+            padding: 1rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .sub-stat-chip-num {
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: var(--grad-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .sub-stat-chip-label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 900px) {
+            .subscribe-inner {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .subscribe-form-wrapper {
+                padding: 2rem;
+            }
+
+            .sub-interest-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sub-interest-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+    <canvas id="particles-canvas"></canvas>
+    <!-- WATERMARK -->
+    <div class="wm-wrap" aria-hidden="true">
+        <div class="wm-line"><span class="wm-letter">A</span><span class="wm-letter">P</span><span
+                class="wm-letter">P</span></div>
+        <div class="wm-line"><span class="wm-letter">D</span><span class="wm-letter">E</span><span
+                class="wm-letter">V</span><span class="wm-letter">E</span><span class="wm-letter">L</span><span
+                class="wm-letter">O</span><span class="wm-letter">P</span><span class="wm-letter">E</span><span
+                class="wm-letter">R</span></div>
+    </div>
+    <div class="orb orb-violet" style="width:550px;height:550px;top:-150px;right:-200px;opacity:0.35;"></div>
+    <div class="orb orb-cyan" style="width:400px;height:400px;bottom:-100px;left:-150px;opacity:0.2;"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-inner">
+                <a href="index.html" class="nav-logo">
+                    <div class="nav-logo-icon">SA</div>
+                    <span>Sonu<span class="text-gradient"> Ahmad</span></span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="experience.html" class="nav-link">Experience</a></li>
+                    <li><a href="projects.html" class="nav-link">Projects</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="nav-cta">
+                    <a href="subscribe.html" class="btn btn-outline btn-sm">Subscribe</a>
+                    <a href="contact.html" class="btn btn-primary btn-sm">Hire Me</a>
+                </div>
+                <button class="nav-menu-btn" id="nav-menu-btn"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="about.html" class="mobile-nav-link">About</a>
+        <a href="experience.html" class="mobile-nav-link">Experience</a>
+        <a href="projects.html" class="mobile-nav-link">Projects</a>
+        <a href="contact.html" class="mobile-nav-link">Contact</a>
+        <a href="subscribe.html" class="mobile-nav-link">Subscribe</a>
+    </div>
+
+    <!-- SUBSCRIBE HERO -->
+    <section class="subscribe-hero section">
+        <div class="container">
+            <div class="subscribe-inner">
+
+                <!-- LEFT: Visual + Benefits -->
+                <div class="reveal reveal-left">
+                    <div class="section-tag" style="margin-bottom:1.5rem;">Newsletter</div>
+                    <h1 class="display-lg" style="margin-bottom:1rem;">
+                        Stay in the <span class="text-gradient">Loop</span>
+                    </h1>
+                    <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:2rem;">
+                        Join my newsletter for exclusive developer insights, project updates, tech deep dives,
+                        and industry thoughts directly in your inbox. No spam — ever.
+                    </p>
+
+                    <!-- Stats -->
+                    <div class="sub-stats-row">
+                        <div class="sub-stat-chip">
+                            <div class="sub-stat-chip-num">📬</div>
+                            <div class="sub-stat-chip-label">Weekly Issues</div>
+                        </div>
+                        <div class="sub-stat-chip">
+                            <div class="sub-stat-chip-num">0%</div>
+                            <div class="sub-stat-chip-label">Spam Rate</div>
+                        </div>
+                        <div class="sub-stat-chip">
+                            <div class="sub-stat-chip-num">🔓</div>
+                            <div class="sub-stat-chip-label">Unsubscribe Anytime</div>
+                        </div>
+                    </div>
+
+                    <!-- Benefits -->
+                    <div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon" style="background:rgba(108,99,255,0.12);">🚀</div>
+                            <div>
+                                <div class="benefit-text-title">Project Launches &amp; Updates</div>
+                                <div class="benefit-text-desc">Be the first to hear about my new projects, demos, and
+                                    product launches.</div>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon" style="background:rgba(0,212,255,0.08);">💡</div>
+                            <div>
+                                <div class="benefit-text-title">Tech &amp; Dev Insights</div>
+                                <div class="benefit-text-desc">Deep dives into Flutter, Firebase, Python, AI/ML, and
+                                    system design.</div>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon" style="background:rgba(67,233,123,0.08);">📚</div>
+                            <div>
+                                <div class="benefit-text-title">Learning Resources</div>
+                                <div class="benefit-text-desc">Curated articles, tools, and tutorials for aspiring
+                                    developers.</div>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon" style="background:rgba(255,101,132,0.08);">🎯</div>
+                            <div>
+                                <div class="benefit-text-title">Career Tips &amp; Opportunities</div>
+                                <div class="benefit-text-desc">Job hunting advice, resume tips, and industry opportunity
+                                    alerts.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preview emails -->
+                    <div class="sub-visual-box" style="margin-top:2.5rem;">
+                        <div
+                            style="font-size:0.72rem;color:var(--text-muted);font-family:'JetBrains Mono',monospace;margin-bottom:1rem;">
+                            // RECENT ISSUES</div>
+                        <div class="sub-preview-bar">
+                            <span class="sub-preview-dot" style="background:#6c63ff;"></span>
+                            <span>Building a Stress Detector with Python &amp; ML</span>
+                            <span class="sub-preview-meta">Jan 2025</span>
+                        </div>
+                        <div class="sub-preview-bar">
+                            <span class="sub-preview-dot" style="background:#00d4ff;"></span>
+                            <span>Multi-Vendor Flutter Apps: Lessons Learned</span>
+                            <span class="sub-preview-meta">Dec 2024</span>
+                        </div>
+                        <div class="sub-preview-bar">
+                            <span class="sub-preview-dot" style="background:#43e97b;"></span>
+                            <span>Firebase vs Supabase — A Real-World Comparison</span>
+                            <span class="sub-preview-meta">Nov 2024</span>
+                        </div>
+                        <div class="sub-preview-bar">
+                            <span class="sub-preview-dot" style="background:#ff6584;"></span>
+                            <span>State Management in Flutter: Provider Deep Dive</span>
+                            <span class="sub-preview-meta">Oct 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Form -->
+                <div class="subscribe-form-wrapper reveal reveal-right">
+                    <h3 class="sub-form-title">
+                        Subscribe for Free
+                        <span style="font-size:1.5rem;margin-left:0.25rem;">✉️</span>
+                    </h3>
+                    <p class="sub-form-sub">
+                        Join the community of developers staying ahead of the curve. Your inbox is sacred — I treat it
+                        with respect.
+                    </p>
+
+                    <form id="subscribe-form" onsubmit="handleSubscribe(event)">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-input" placeholder="Your Name" required id="sub-name" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-input" placeholder="your@email.com" required
+                                id="sub-email" />
+                        </div>
+
+                        <div class="form-group">
+                            <div class="sub-interest-label">Topics You're Interested In</div>
+                            <div class="sub-interest-grid">
+                                <div class="interest-checkbox" onclick="toggleInterest(this)">
+                                    <span class="interest-check-box">✓</span>
+                                    Flutter &amp; Mobile Dev
+                                </div>
+                                <div class="interest-checkbox" onclick="toggleInterest(this)">
+                                    <span class="interest-check-box">✓</span>
+                                    Python &amp; AI/ML
+                                </div>
+                                <div class="interest-checkbox" onclick="toggleInterest(this)">
+                                    <span class="interest-check-box">✓</span>
+                                    System Design
+                                </div>
+                                <div class="interest-checkbox" onclick="toggleInterest(this)">
+                                    <span class="interest-check-box">✓</span>
+                                    Career &amp; Growth
+                                </div>
+                                <div class="interest-checkbox" onclick="toggleInterest(this)">
+                                    <span class="interest-check-box">✓</span>
+                                    Firebase &amp; Backend
+                                </div>
+                                <div class="interest-checkbox" onclick="toggleInterest(this)">
+                                    <span class="interest-check-box">✓</span>
+                                    Project Showcases
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Preferred Frequency</label>
+                            <select class="form-input" id="sub-frequency">
+                                <option value="weekly">Weekly Digest</option>
+                                <option value="biweekly">Bi-weekly</option>
+                                <option value="monthly">Monthly Roundup</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" id="sub-btn" class="btn btn-primary"
+                            style="width:100%;justify-content:center;font-size:1rem;padding:1rem 2.5rem;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,13 2,6" />
+                            </svg>
+                            Subscribe Now — It's Free!
+                        </button>
+
+                        <p class="sub-privacy">
+                            🔒 I respect your privacy. Unsubscribe at any time, no questions asked.<br>
+                            Your data is never shared with third parties.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <a href="index.html" class="nav-logo" style="display:inline-flex;margin-bottom:0.5rem;">
+                        <div class="nav-logo-icon">SA</div>
+                        <span>Sonu <span class="text-gradient">Ahmad</span></span>
+                    </a>
+                    <p>Application Developer building scalable, cross-platform digital experiences.</p>
+                </div>
+                <div>
+                    <div class="footer-links-heading">Pages</div>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="experience.html">Experience</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="subscribe.html">Subscribe</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-links-heading">Contact</div>
+                    <ul class="footer-links">
+                        <li><a href="mailto:shaiksonuahmad@gmail.com">shaiksonuahmad@gmail.com</a></li>
+                        <li><a href="tel:+919652275461">+91 9652275461</a></li>
+                        <li><a href="https://www.linkedin.com/in/sonu-ahmad-shaik" target="_blank">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 Sonu Ahmad Shaik. Crafted with ❤️</span>
+                <div class="footer-socials">
+                    <a href="https://www.linkedin.com/in/sonu-ahmad-shaik" target="_blank" class="social-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                            <rect x="2" y="9" width="4" height="12" />
+                            <circle cx="4" cy="4" r="2" />
+                        </svg>
+                    </a>
+                    <a href="mailto:shaiksonuahmad@gmail.com" class="social-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        function toggleInterest(el) {
+            el.classList.toggle('checked');
+        }
+
+        function handleSubscribe(e) {
+            e.preventDefault();
+            const btn = document.getElementById('sub-btn');
+            const name = document.getElementById('sub-name').value;
+            btn.disabled = true;
+            btn.innerHTML = '⏳ Subscribing...';
+            setTimeout(() => {
+                btn.innerHTML = '✅ You\'re subscribed!';
+                btn.style.background = 'linear-gradient(135deg, #43e97b, #00d4ff)';
+                showToast(`Welcome aboard, ${name}! 🎉 You'll receive your first newsletter soon.`, 'success');
+                e.target.reset();
+                document.querySelectorAll('.interest-checkbox').forEach(c => c.classList.remove('checked'));
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.style.background = '';
+                    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Subscribe Now — It\'s Free!';
+                }, 4000);
+            }, 1500);
+        }
+    </script>
+</body>
+
+</html>

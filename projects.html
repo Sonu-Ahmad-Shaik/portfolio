@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects — Sonu Ahmad Shaik</title>
+    <meta name="description"
+        content="Real-world Flutter and Firebase apps built by Sonu Ahmad Shaik — Booklore, RapidMedik, Zedcasa, Medislash, Proppins and more." />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/nav.css" />
+    <style>
+        /* ---- Filter Bar ---- */
+        .filter-bar {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-bottom: 3.5rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.25rem;
+            border-radius: 99px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            transition: var(--transition);
+            cursor: none;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: rgba(108, 99, 255, 0.15);
+            border-color: var(--accent-1);
+            color: var(--text-primary);
+        }
+
+        /* ---- Project Card (showcase layout) ---- */
+        .proj-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s;
+        }
+
+        .proj-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(108, 99, 255, 0.2);
+        }
+
+        .proj-card.img-right {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .proj-card.img-left {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .proj-card.img-left .proj-img-col {
+            order: -1;
+        }
+
+        .proj-card.img-left .proj-info-col {
+            order: 1;
+        }
+
+        /* Image column */
+        .proj-img-col {
+            position: relative;
+            overflow: hidden;
+            min-height: 400px;
+        }
+
+        .proj-img-col img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            display: block;
+        }
+
+        .proj-card:hover .proj-img-col img {
+            transform: scale(1.05);
+        }
+
+        .proj-img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(8, 15, 35, 0.15) 0%, rgba(8, 15, 35, 0.05) 100%);
+        }
+
+        .proj-num-watermark {
+            position: absolute;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 5rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.08);
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .proj-live-badge {
+            position: absolute;
+            top: 1.25rem;
+            left: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            border-radius: 99px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            backdrop-filter: blur(12px);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .proj-live-badge.live {
+            background: rgba(67, 233, 123, 0.2);
+            border: 1px solid rgba(67, 233, 123, 0.4);
+            color: #43e97b;
+        }
+
+        .proj-live-badge.wip {
+            background: rgba(247, 197, 159, 0.2);
+            border: 1px solid rgba(247, 197, 159, 0.35);
+            color: #f7c59f;
+        }
+
+        .proj-live-badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+            box-shadow: 0 0 8px currentColor;
+            animation: pulse-dot 2s infinite;
+        }
+
+        /* Info column */
+        .proj-info-col {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            justify-content: center;
+            position: relative;
+        }
+
+        .proj-info-col::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: var(--glass-border);
+        }
+
+        .proj-card.img-right .proj-info-col::before {
+            left: 0;
+        }
+
+        .proj-card.img-left .proj-info-col::before {
+            right: 0;
+        }
+
+        .proj-tag-row {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .proj-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .proj-desc {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            line-height: 1.75;
+        }
+
+        .proj-bullets {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .proj-bullets li {
+            display: flex;
+            gap: 0.65rem;
+            align-items: flex-start;
+            font-size: 0.83rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .proj-bullets li::before {
+            content: '▸';
+            color: var(--accent-2);
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .proj-divider {
+            height: 1px;
+            background: var(--glass-border);
+            margin: 0.25rem 0;
+        }
+
+        .proj-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .proj-tech-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .proj-link-row {
+            display: flex;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-playstore {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.6rem 1.15rem;
+            border-radius: 99px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #01875f, #00da8f);
+            color: #fff;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 4px 16px rgba(1, 135, 95, 0.3);
+        }
+
+        .btn-playstore:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(1, 135, 95, 0.45);
+        }
+
+        .btn-playstore svg {
+            width: 15px;
+            height: 15px;
+            fill: #fff;
+            flex-shrink: 0;
+        }
+
+        .btn-web {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.15rem;
+            border-radius: 99px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.25);
+            color: var(--accent-2);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-web:hover {
+            background: rgba(0, 212, 255, 0.18);
+            transform: translateY(-2px);
+        }
+
+        .btn-demo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.15rem;
+            border-radius: 99px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-demo:hover {
+            border-color: var(--accent-1);
+            color: var(--text-primary);
+        }
+
+        /* Small personal project cards */
+        .mini-proj-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .mini-proj-card {
+            padding: 2rem;
+            border-radius: var(--radius-xl);
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .mini-proj-card:hover {
+            border-color: var(--accent-1);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 900px) {
+
+            .proj-card,
+            .proj-card.img-right,
+            .proj-card.img-left {
+                grid-template-columns: 1fr;
+            }
+
+            .proj-card.img-left .proj-img-col {
+                order: 0;
+            }
+
+            .proj-card.img-left .proj-info-col {
+                order: 1;
+            }
+
+            .proj-img-col {
+                min-height: 280px;
+            }
+
+            .proj-info-col::before {
+                display: none;
+            }
+
+            .proj-info-col {
+                padding: 2rem;
+            }
+
+            .mini-proj-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+    <canvas id="particles-canvas"></canvas>
+    <!-- WATERMARK -->
+    <div class="wm-wrap" aria-hidden="true">
+        <div class="wm-line"><span class="wm-letter">A</span><span class="wm-letter">P</span><span
+                class="wm-letter">P</span></div>
+        <div class="wm-line"><span class="wm-letter">D</span><span class="wm-letter">E</span><span
+                class="wm-letter">V</span><span class="wm-letter">E</span><span class="wm-letter">L</span><span
+                class="wm-letter">O</span><span class="wm-letter">P</span><span class="wm-letter">E</span><span
+                class="wm-letter">R</span></div>
+    </div>
+    <div class="orb orb-violet" style="width:600px;height:600px;top:-150px;right:-200px;opacity:0.28;"></div>
+    <div class="orb orb-cyan" style="width:400px;height:400px;bottom:10%;left:-150px;opacity:0.15;"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-inner">
+                <a href="index.html" class="nav-logo">
+                    <div class="nav-logo-icon">SA</div>
+                    <span>Sonu<span class="text-gradient"> Ahmad</span></span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="experience.html" class="nav-link">Experience</a></li>
+                    <li><a href="projects.html" class="nav-link">Projects</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="nav-cta">
+                    <a href="subscribe.html" class="btn btn-outline btn-sm">Subscribe</a>
+                    <a href="contact.html" class="btn btn-primary btn-sm">Hire Me</a>
+                </div>
+                <button class="nav-menu-btn" id="nav-menu-btn"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="index.html" class="mobile-nav-link">Home</a>
+        <a href="about.html" class="mobile-nav-link">About</a>
+        <a href="experience.html" class="mobile-nav-link">Experience</a>
+        <a href="projects.html" class="mobile-nav-link">Projects</a>
+        <a href="contact.html" class="mobile-nav-link">Contact</a>
+        <a href="subscribe.html" class="mobile-nav-link">Subscribe</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+        <div class="container">
+            <div class="page-hero-badge">Portfolio</div>
+            <h1 class="display-xl">Apps I've <span class="text-gradient">Built</span></h1>
+            <p style="color:var(--text-secondary);font-size:1.05rem;max-width:500px;line-height:1.7;margin-top:1rem;">
+                Production-grade mobile & web apps — live on Play Store and serving real users.
+            </p>
+        </div>
+    </div>
+
+    <!-- MAIN PROJECTS -->
+    <section class="section">
+        <div class="container">
+
+            <!-- Filter -->
+            <div class="filter-bar reveal">
+                <button class="filter-btn active" onclick="filterProjects(this,'all')">All</button>
+                <button class="filter-btn" onclick="filterProjects(this,'flutter')">Flutter</button>
+                <button class="filter-btn" onclick="filterProjects(this,'healthcare')">Healthcare</button>
+                <button class="filter-btn" onclick="filterProjects(this,'ecommerce')">E-Commerce</button>
+                <button class="filter-btn" onclick="filterProjects(this,'education')">Education</button>
+                <button class="filter-btn" onclick="filterProjects(this,'realestate')">Real Estate</button>
+            </div>
+
+            <div id="proj-list" style="display:flex;flex-direction:column;gap:2.5rem;">
+
+                <!-- ===== 01 BOOKLORE ===== -->
+                <div class="proj-card img-right reveal" data-category="flutter education">
+                    <div class="proj-info-col">
+                        <div class="proj-tag-row">
+                            <span class="tag tag-violet">Flutter</span>
+                            <span class="tag tag-green">Education</span>
+                            <span class="tag tag-cyan">Firebase</span>
+                            <span class="tag tag-pink">Publishing</span>
+                        </div>
+                        <h3 class="proj-title">Booklore — Read, Publish &amp; Explore Books</h3>
+                        <p class="proj-desc">A digital reading &amp; publishing platform connecting readers and
+                            independent authors. One-stop destination to discover, read, and self-publish books
+                            effortlessly.</p>
+                        <ul class="proj-bullets">
+                            <li>Built complete Flutter app with smooth reading UI, pagination, and offline support</li>
+                            <li>Author publishing workflow — write, format, and publish books in-app</li>
+                            <li>Firebase Auth + Firestore + Storage for real-time sync, profiles, and book hosting</li>
+                            <li>Published to Play Store under SURAVIKA TECHNOLOGIES PVT LTD</li>
+                        </ul>
+                        <div class="proj-divider"></div>
+                        <div class="proj-footer">
+                            <span class="proj-tech-label">Flutter · Firebase · Dart</span>
+                            <div class="proj-link-row">
+                                <a href="https://play.google.com/store/apps/details?id=com.BookLore.digitali360&hl=en_IN"
+                                    target="_blank" rel="noopener" class="btn-playstore">
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M3.18 23.76c.35.2.75.24 1.12.12l12.44-7.2-2.58-2.58zm16.31-9.67L16.96 12l2.53-2.09-2.94-1.72-2.3 2.3v2.99l2.3 2.3zM4.3.12A1.5 1.5 0 0 0 3 1.5v21a1.5 1.5 0 0 0 1.3 1.38L15.87 12zm11.36 6.62L4.3.12l2.61 2.61z" />
+                                    </svg>
+                                    Play Store
+                                </a>
+                                <a href="https://booklore.in/" target="_blank" rel="noopener" class="btn-web">🌐
+                                    Website</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="proj-img-col">
+                        <img src="images/booklore.jpg" alt="Booklore App Mockup" loading="lazy" />
+                        <div class="proj-img-overlay"></div>
+                        <div class="proj-live-badge live"><span class="proj-live-badge-dot"></span> Live on Play Store
+                        </div>
+                        <div class="proj-num-watermark">01</div>
+                    </div>
+                </div>
+
+                <!-- ===== 02 RAPIDMEDIK USER ===== -->
+                <div class="proj-card img-left reveal" data-category="flutter healthcare">
+                    <div class="proj-img-col">
+                        <img src="images/Rapidmedik-user.jpg" alt="RapidMedik User App Mockup" loading="lazy" />
+                        <div class="proj-img-overlay"></div>
+                        <div class="proj-live-badge live"><span class="proj-live-badge-dot"></span> Live on Play Store
+                        </div>
+                        <div class="proj-num-watermark">02</div>
+                    </div>
+                    <div class="proj-info-col">
+                        <div class="proj-tag-row">
+                            <span class="tag tag-violet">Flutter</span>
+                            <span class="tag tag-pink">Healthcare</span>
+                            <span class="tag tag-cyan">Firebase</span>
+                        </div>
+                        <h3 class="proj-title">RapidMedik — Patient App</h3>
+                        <p class="proj-desc">Book doctors, order lab tests &amp; medicines online. Your complete
+                            healthcare companion — serving real patients across India.</p>
+                        <ul class="proj-bullets">
+                            <li>Doctor discovery, appointment booking, and real-time slot management</li>
+                            <li>Medicine ordering with cart, payment gateway, and live order tracking</li>
+                            <li>Lab test booking with in-app report delivery via Firebase Storage</li>
+                            <li>Designed for all age groups with an intuitive, accessible UI</li>
+                        </ul>
+                        <div class="proj-divider"></div>
+                        <div class="proj-footer">
+                            <span class="proj-tech-label">Flutter · Firebase · Dart · REST APIs</span>
+                            <div class="proj-link-row">
+                                <a href="https://play.google.com/store/apps/details?id=com.rapidmedik.customerapp1&hl=en_IN"
+                                    target="_blank" rel="noopener" class="btn-playstore">
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M3.18 23.76c.35.2.75.24 1.12.12l12.44-7.2-2.58-2.58zm16.31-9.67L16.96 12l2.53-2.09-2.94-1.72-2.3 2.3v2.99l2.3 2.3zM4.3.12A1.5 1.5 0 0 0 3 1.5v21a1.5 1.5 0 0 0 1.3 1.38L15.87 12zm11.36 6.62L4.3.12l2.61 2.61z" />
+                                    </svg>
+                                    Play Store
+                                </a>
+                                <a href="https://rapidmedik.in" target="_blank" rel="noopener" class="btn-web">🌐
+                                    Website</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== 03 RAPIDMEDIK DOCTOR ===== -->
+                <div class="proj-card img-right reveal" data-category="flutter healthcare">
+                    <div class="proj-info-col">
+                        <div class="proj-tag-row">
+                            <span class="tag tag-violet">Flutter</span>
+                            <span class="tag tag-pink">Healthcare</span>
+                            <span class="tag tag-green">B2B</span>
+                        </div>
+                        <h3 class="proj-title">RapidMedik Partner — Doctor &amp; Provider App</h3>
+                        <p class="proj-desc">Purpose-built for healthcare providers. Doctors, labs, and pharmacies
+                            manage their entire practice, appointments, orders, and earnings from one powerful
+                            dashboard.</p>
+                        <ul class="proj-bullets">
+                            <li>Real-time appointment management and instant acceptance system</li>
+                            <li>Earnings analytics dashboard — consultations, revenue, patient history</li>
+                            <li>Push notifications for new bookings — zero missed appointments</li>
+                            <li>Doctor profile management: specializations, slots, consultation fees</li>
+                        </ul>
+                        <div class="proj-divider"></div>
+                        <div class="proj-footer">
+                            <span class="proj-tech-label">Flutter · Firebase · Dart · Provider</span>
+                            <div class="proj-link-row">
+                                <a href="https://play.google.com/store/apps/details?id=com.digitali360.rapidmedikdoctor&hl=en_IN"
+                                    target="_blank" rel="noopener" class="btn-playstore">
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M3.18 23.76c.35.2.75.24 1.12.12l12.44-7.2-2.58-2.58zm16.31-9.67L16.96 12l2.53-2.09-2.94-1.72-2.3 2.3v2.99l2.3 2.3zM4.3.12A1.5 1.5 0 0 0 3 1.5v21a1.5 1.5 0 0 0 1.3 1.38L15.87 12zm11.36 6.62L4.3.12l2.61 2.61z" />
+                                    </svg>
+                                    Play Store
+                                </a>
+                                <a href="https://rapidmedik.in" target="_blank" rel="noopener" class="btn-web">🌐
+                                    Website</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="proj-img-col">
+                        <img src="images/Rapidmedik-doc.jpg" alt="RapidMedik Doctor App Mockup" loading="lazy" />
+                        <div class="proj-img-overlay"></div>
+                        <div class="proj-live-badge live"><span class="proj-live-badge-dot"></span> Live on Play Store
+                        </div>
+                        <div class="proj-num-watermark">03</div>
+                    </div>
+                </div>
+
+                <!-- ===== 04 MEDISLASH ===== -->
+                <div class="proj-card img-left reveal" data-category="flutter healthcare">
+                    <div class="proj-img-col">
+                        <img src="images/Medislash.jpg" alt="Medislash App Mockup" loading="lazy" />
+                        <div class="proj-img-overlay"></div>
+                        <div class="proj-live-badge live"><span class="proj-live-badge-dot"></span> Platform Live</div>
+                        <div class="proj-num-watermark">04</div>
+                    </div>
+                    <div class="proj-info-col">
+                        <div class="proj-tag-row">
+                            <span class="tag tag-violet">Flutter</span>
+                            <span class="tag tag-pink">Healthcare</span>
+                            <span class="tag tag-cyan">MediTech</span>
+                        </div>
+                        <h3 class="proj-title">Medislash — Digital Healthcare Platform</h3>
+                        <p class="proj-desc">A comprehensive digital health solution bridging patients and medical
+                            services. End-to-end experience: consultations, diagnostics, and healthcare delivery —
+                            accessible at medislash.in.</p>
+                        <ul class="proj-bullets">
+                            <li>Flutter mobile app with seamless patient onboarding and service discovery</li>
+                            <li>Online consultations, medical record management, and health history tracking</li>
+                            <li>Secure payment integration with robust error handling and retry logic</li>
+                            <li>Optimized for lower-end devices across diverse Indian demographics</li>
+                        </ul>
+                        <div class="proj-divider"></div>
+                        <div class="proj-footer">
+                            <span class="proj-tech-label">Flutter · Firebase · Dart</span>
+                            <div class="proj-link-row">
+                                <a href="https://medislash.in/" target="_blank" rel="noopener" class="btn-web">🌐 Visit
+                                    medislash.in</a>
+                                <a href="contact.html" class="btn-demo">Request Demo →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== 05 ZEDCASA ===== -->
+                <div class="proj-card img-right reveal" data-category="flutter ecommerce">
+                    <div class="proj-info-col">
+                        <div class="proj-tag-row">
+                            <span class="tag tag-violet">Flutter</span>
+                            <span class="tag tag-cyan">Firebase</span>
+                            <span class="tag tag-green">E-Commerce</span>
+                            <span class="tag tag-pink">Furniture</span>
+                        </div>
+                        <h3 class="proj-title">Zedcasa — Premium Furniture &amp; Home Décor</h3>
+                        <p class="proj-desc">A full-featured furniture e-commerce app for home, office, hotel, and
+                            commercial spaces — combining rich product discovery with a seamless purchasing experience.
+                        </p>
+                        <ul class="proj-bullets">
+                            <li>Categorized listings — home, office, outdoor and luxury furniture segments</li>
+                            <li>Advanced filtering by room type, material, price range, and brand</li>
+                            <li>Wishlist, cart, secure checkout, and delivery order tracking</li>
+                            <li>Immersive product pages: image gallery, dimensions, reviews, AR-ready</li>
+                        </ul>
+                        <div class="proj-divider"></div>
+                        <div class="proj-footer">
+                            <span class="proj-tech-label">Flutter · Firebase · Provider · Dart</span>
+                            <div class="proj-link-row">
+                                <a href="contact.html" class="btn-demo">Request Demo →</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="proj-img-col">
+                        <img src="images/zedcasa.jpg" alt="Zedcasa App Mockup" loading="lazy"
+                            style="object-position:center center;" />
+                        <div class="proj-img-overlay"></div>
+                        <div class="proj-live-badge wip"><span class="proj-live-badge-dot"></span> In Development</div>
+                        <div class="proj-num-watermark">05</div>
+                    </div>
+                </div>
+
+                <!-- ===== 06 PROPPINS ===== -->
+                <div class="proj-card img-left reveal" data-category="flutter realestate ecommerce">
+                    <div class="proj-img-col">
+                        <img src="images/proppins.jpg" alt="Proppins App Mockup" loading="lazy"
+                            style="object-position:center top;" />
+                        <div class="proj-img-overlay"></div>
+                        <div class="proj-live-badge live"><span class="proj-live-badge-dot"></span> Platform Live</div>
+                        <div class="proj-num-watermark">06</div>
+                    </div>
+                    <div class="proj-info-col">
+                        <div class="proj-tag-row">
+                            <span class="tag tag-violet">Flutter</span>
+                            <span class="tag tag-green">Real Estate</span>
+                            <span class="tag tag-cyan">PropTech</span>
+                        </div>
+                        <h3 class="proj-title">Proppins — Smart Property Discovery</h3>
+                        <p class="proj-desc">A modern PropTech platform revolutionizing how people discover, explore,
+                            and manage properties — connecting buyers, renters, and owners through an intelligent
+                            listing system. Live at propgraphy.com.</p>
+                        <ul class="proj-bullets">
+                            <li>Advanced property search — filter by location, price, type &amp; amenities</li>
+                            <li>Interactive detail pages: image carousels, floor plans, map &amp; contact-owner</li>
+                            <li>Owner portal for listing, editing, and promoting properties</li>
+                            <li>Real-time buyer–owner chat and saved searches via Firebase</li>
+                        </ul>
+                        <div class="proj-divider"></div>
+                        <div class="proj-footer">
+                            <span class="proj-tech-label">Flutter · Firebase · Dart</span>
+                            <div class="proj-link-row">
+                                <a href="https://propgraphy.com/" target="_blank" rel="noopener" class="btn-web">🌐
+                                    Visit propgraphy.com</a>
+                                <a href="contact.html" class="btn-demo">Request Demo →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- end #proj-list -->
+
+
+            <!-- Personal Projects -->
+            <div style="margin-top:5rem;">
+                <div class="section-header reveal" style="margin-bottom:2.5rem;">
+                    <div class="section-tag">Personal &amp; Research</div>
+                    <h2 class="display-md">Passion <span class="text-gradient">Projects</span></h2>
+                </div>
+                <div class="mini-proj-grid">
+                    <div class="mini-proj-card reveal">
+                        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;">
+                            <span class="tag tag-violet">Python</span>
+                            <span class="tag tag-cyan">Machine Learning</span>
+                            <span class="tag tag-green">AI</span>
+                        </div>
+                        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:0.75rem;">Stress Detection in IT
+                            Professionals</h3>
+                        <p style="color:var(--text-secondary);font-size:0.88rem;line-height:1.7;margin-bottom:1.5rem;">
+                            AI model detecting stress in IT professionals using physiological &amp; behavioral data
+                            patterns with a real-time monitoring dashboard.
+                        </p>
+                        <div
+                            style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:1px solid var(--glass-border);padding-top:1rem;">
+                            <span style="font-size:0.78rem;color:#43e97b;font-family:'JetBrains Mono',monospace;">●
+                                Completed</span>
+                            <a href="contact.html" class="btn-demo">Request Demo →</a>
+                        </div>
+                    </div>
+                    <div class="mini-proj-card reveal reveal-delay-1">
+                        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;">
+                            <span class="tag tag-violet">Flutter</span>
+                            <span class="tag tag-pink">Firebase</span>
+                            <span class="tag tag-cyan">Provider</span>
+                        </div>
+                        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:0.75rem;">Multi Vendor Application
+                        </h3>
+                        <p style="color:var(--text-secondary);font-size:0.88rem;line-height:1.7;margin-bottom:1.5rem;">
+                            Scalable multi-vendor e-commerce platform with vendor dashboards, product listings, and
+                            secure order management optimized for low-latency UX.
+                        </p>
+                        <div
+                            style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:1px solid var(--glass-border);padding-top:1rem;">
+                            <span style="font-size:0.78rem;color:#43e97b;font-family:'JetBrains Mono',monospace;">●
+                                Completed</span>
+                            <a href="contact.html" class="btn-demo">Request Demo →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" style="padding-top:0;text-align:center;">
+        <div class="container">
+            <div class="glass-card reveal"
+                style="padding:4rem 3rem;border-radius:var(--radius-xl);position:relative;overflow:hidden;">
+                <div class="orb orb-violet"
+                    style="width:300px;height:300px;bottom:-150px;right:-100px;opacity:0.3;position:absolute;"></div>
+                <div class="section-tag"
+                    style="display:block;text-align:center;max-width:fit-content;margin:0 auto 1.5rem;">Let's Build
+                </div>
+                <h2 class="display-md" style="margin-bottom:1rem;">Have a Project in Mind?</h2>
+                <p style="color:var(--text-secondary);max-width:480px;margin:0 auto 2rem;line-height:1.7;">
+                    From idea to Play Store — I take products end-to-end. Let's talk about your next app.
+                </p>
+                <div style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+                    <a href="contact.html" class="btn btn-primary btn-lg">Start a Project</a>
+                    <a href="about.html" class="btn btn-outline btn-lg">See My Skills</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <a href="index.html" class="nav-logo" style="display:inline-flex;margin-bottom:0.5rem;">
+                        <div class="nav-logo-icon">SA</div>
+                        <span>Sonu <span class="text-gradient">Ahmad</span></span>
+                    </a>
+                    <p>Application Developer building scalable cross-platform digital experiences.</p>
+                </div>
+                <div>
+                    <div class="footer-links-heading">Pages</div>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="experience.html">Experience</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="subscribe.html">Subscribe</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-links-heading">Contact</div>
+                    <ul class="footer-links">
+                        <li><a href="mailto:shaiksonuahmad@gmail.com">shaiksonuahmad@gmail.com</a></li>
+                        <li><a href="tel:+919652275461">+91 9652275461</a></li>
+                        <li><a href="https://www.linkedin.com/in/sonu-ahmad-shaik" target="_blank">LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 Sonu Ahmad Shaik. Crafted with ❤️</span>
+                <div class="footer-socials">
+                    <a href="https://www.linkedin.com/in/sonu-ahmad-shaik" target="_blank" class="social-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                            <rect x="2" y="9" width="4" height="12" />
+                            <circle cx="4" cy="4" r="2" />
+                        </svg>
+                    </a>
+                    <a href="mailto:shaiksonuahmad@gmail.com" class="social-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        function filterProjects(btn, category) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.querySelectorAll('#proj-list > [data-category]').forEach(card => {
+                if (category === 'all' || card.dataset.category.split(' ').includes(category)) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
