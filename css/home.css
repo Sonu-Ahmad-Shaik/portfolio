@@ -189,25 +189,37 @@
     position: absolute;
     inset: 60px;
     border-radius: 50%;
-    background: var(--grad-main);
+    background: linear-gradient(145deg, rgba(108, 99, 255, 0.35), rgba(0, 212, 255, 0.2));
     display: grid;
     place-items: center;
-    font-size: 5rem;
-    font-weight: 900;
-    color: rgba(255, 255, 255, 0.9);
-    box-shadow: var(--shadow-glow);
+    box-shadow:
+        0 0 0 3px rgba(108, 99, 255, 0.35),
+        0 0 40px rgba(108, 99, 255, 0.35),
+        var(--shadow-glow);
     overflow: hidden;
 }
 
-.hero-avatar-initials {
-    font-family: 'Outfit', sans-serif;
-    font-size: 4rem;
-    font-weight: 900;
-    background: rgba(255, 255, 255, 0.15);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    letter-spacing: -0.04em;
+.hero-avatar-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 12%;
+    display: block;
+    transform: scale(1.08);
+    transition: transform 0.5s ease;
+}
+
+.hero-avatar-img:hover .hero-avatar-photo {
+    transform: scale(1.14);
+}
+
+.hero-avatar-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: linear-gradient(180deg, transparent 55%, rgba(8, 10, 24, 0.35) 100%);
+    pointer-events: none;
 }
 
 .hero-float-cards {
@@ -492,6 +504,17 @@
     }
 
     .hero-visual {
+        width: 260px;
+        height: 260px;
+        margin: 0 auto;
+        order: -1;
+    }
+
+    .hero-avatar-img {
+        inset: 36px;
+    }
+
+    .hero-float-cards {
         display: none;
     }
 
