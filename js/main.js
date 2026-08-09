@@ -203,6 +203,127 @@ function initTilt() {
   });
 }
 
+/* ---- Custom Select (readable on dark theme / Windows) ---- */
+function initCustomSelects() {
+  document.querySelectorAll('select.form-input, select.form-select').forEach((select) => {
+    if (select.dataset.customized === 'true') return;
+    select.dataset.customized = 'true';
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'custom-select';
+    select.parentNode.insertBefore(wrapper, select);
+    wrapper.appendChild(select);
+
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'custom-select-trigger';
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+
+    const label = document.createElement('span');
+    label.className = 'custom-select-label';
+
+    const chevron = document.createElement('span');
+    chevron.className = 'custom-select-chevron';
+    chevron.setAttribute('aria-hidden', 'true');
+
+    trigger.appendChild(label);
+    trigger.appendChild(chevron);
+
+    const menu = document.createElement('ul');
+    menu.className = 'custom-select-menu';
+    menu.setAttribute('role', 'listbox');
+
+    function syncFromSelect() {
+      const selected = select.options[select.selectedIndex];
+      const text = selected ? selected.textContent : '';
+      const isPlaceholder = !selected || selected.value === '';
+      label.textContent = text || 'Select an option...';
+      label.classList.toggle('is-placeholder', isPlaceholder);
+
+      menu.querySelectorAll('.custom-select-option').forEach((opt) => {
+        opt.classList.toggle('selected', opt.dataset.value === select.value);
+      });
+    }
+
+    Array.from(select.options).forEach((opt) => {
+      const item = document.createElement('li');
+      item.className = 'custom-select-option';
+      item.setAttribute('role', 'option');
+      item.dataset.value = opt.value;
+      item.textContent = opt.textContent;
+      item.tabIndex = -1;
+      item.addEventListener('click', () => {
+        select.value = opt.value;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        syncFromSelect();
+        closeMenu();
+        trigger.focus();
+      });
+      menu.appendChild(item);
+    });
+
+    function openMenu() {
+      document.querySelectorAll('.custom-select.open').forEach((el) => {
+        if (el !== wrapper) el.classList.remove('open');
+      });
+      wrapper.classList.add('open');
+      trigger.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeMenu() {
+      wrapper.classList.remove('open');
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+
+    trigger.addEventListener('click', () => {
+      wrapper.classList.contains('open') ? closeMenu() : openMenu();
+    });
+
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openMenu();
+        const current = menu.querySelector('.custom-select-option.selected') || menu.querySelector('.custom-select-option');
+        current?.focus();
+      }
+    });
+
+    menu.addEventListener('keydown', (e) => {
+      const items = Array.from(menu.querySelectorAll('.custom-select-option'));
+      const idx = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        items[Math.min(idx + 1, items.length - 1)]?.focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        items[Math.max(idx - 1, 0)]?.focus();
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        document.activeElement?.click();
+      } else if (e.key === 'Escape') {
+        closeMenu();
+        trigger.focus();
+      }
+    });
+
+    select.addEventListener('change', syncFromSelect);
+    select.form?.addEventListener('reset', () => {
+      setTimeout(syncFromSelect, 0);
+    });
+
+    wrapper.appendChild(trigger);
+    wrapper.appendChild(menu);
+    syncFromSelect();
+  });
+
+  document.addEventListener('click', (e) => {
+    document.querySelectorAll('.custom-select.open').forEach((el) => {
+      if (!el.contains(e.target)) el.classList.remove('open');
+    });
+  });
+}
+
 /* ---- Toast Notification ---- */
 function showToast(msg, type = 'success') {
   const toast = document.createElement('div');
@@ -237,4 +358,5 @@ document.addEventListener('DOMContentLoaded', () => {
   animateCounters();
   setActiveNavLink();
   initTilt();
+  initCustomSelects();
 });
